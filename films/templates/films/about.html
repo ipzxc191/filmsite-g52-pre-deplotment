@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}О сайте{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <h1>{{ title }}</h1>
+    <p style="margin: 16px 0;">Это учебный проект — каталог фильмов, созданный на Django.</p>
+    <p style="margin-bottom: 16px;">Сейчас в каталоге {{ film_count }} фильмов.</p>
+    <a href="{% url 'films:index' %}" class="btn btn--ghost">← На главную</a>
+</div>
+{% endblock %}

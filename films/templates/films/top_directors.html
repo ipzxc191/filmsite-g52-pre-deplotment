@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Самые продуктивные режиссёры{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Самые продуктивные режиссёры</h1>
+<ul class="simple-list">
+    {% for director in directors %}
+        <li>{{ director.name }} — {{ director.film_count }} фильмов со средним рейтингом {{ director.avg_rating|floatformat:1 }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

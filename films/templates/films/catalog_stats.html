@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Статистика каталога{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Статистика каталога</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-card__value">{{ overall_stats.total }}</span>
+        <span class="stat-card__label">Всего фильмов</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-card__value">{{ overall_stats.avg_rating|floatformat:1 }}</span>
+        <span class="stat-card__label">Средний рейтинг</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-card__value">{{ overall_stats.max_rating|floatformat:1 }}</span>
+        <span class="stat-card__label">Максимальный рейтинг</span>
+    </div>
+</div>
+
+<h2 class="section-title">Самые продуктивные режиссёры</h2>
+<ul class="simple-list">
+    {% for director in top_directors %}
+        <li>{{ director.name }} — {{ director.film_count }} фильмов</li>
+    {% endfor %}
+</ul>
+
+<h2 class="section-title">Фильмы по годам</h2>
+<ul class="simple-list">
+    {% for item in films_by_year %}
+        <li>{{ item.year }}: {{ item.count }} фильмов</li>
+    {% endfor %}
+</ul>
+{% endblock %}

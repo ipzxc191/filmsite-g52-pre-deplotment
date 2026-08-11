@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Удалить режиссёра{% endblock %}
+
+{% block content %}
+<div class="confirm-card">
+    <h1>Удалить режиссёра «{{ director.name }}»?</h1>
+    <p>Фильмы режиссёра останутся в каталоге, но поле «Режиссёр» будет сброшено.</p>
+
+    <form method="POST" class="confirm-card__actions">
+        {% csrf_token %}
+        <button type="submit" class="btn btn--danger">Да, удалить</button>
+        <a href="{{ director.get_absolute_url }}" class="btn btn--ghost">Отменить</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% load film_tags %}
+
+<div class="latest-films">
+    <h2 class="section-title">Последние добавления</h2>
+    <div class="latest-films__row">
+        {% for film in films %}
+            <a href="{{ film.get_absolute_url }}" class="latest-films__item" title="{{ film.title }}">
+                {% if film.poster %}
+                    <img src="{{ film.poster.url }}" alt="{{ film.title }}">
+                {% else %}
+                    <div class="latest-films__placeholder">Нет постера</div>
+                {% endif %}
+            </a>
+        {% empty %}
+            <p class="empty-state">Фильмов пока нет.</p>
+        {% endfor %}
+    </div>
+</div>

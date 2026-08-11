@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="section-title">Каталог фильмов</h1>
+
+    <div class="film-grid">
+        {% for film in films %}
+            {% include 'films/includes/film_card.html' %}
+        {% empty %}
+            <p class="empty-state">В каталоге пока нет фильмов.</p>
+        {% endfor %}
+    </div>
+
+    {% include 'films/includes/pagination.html' %}
+{% endblock %}

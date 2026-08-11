@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Поиск: {{ query }}{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Результаты поиска: «{{ query }}»</h1>
+
+<div class="film-grid">
+    {% for film in films %}
+        {% include 'films/includes/film_card.html' %}
+    {% empty %}
+        <p class="empty-state">По запросу «{{ query }}» ничего не найдено.</p>
+    {% endfor %}
+</div>
+
+{% include 'films/includes/pagination.html' %}
+
+<a href="{% url 'films:film_list' %}" class="back-link">← К каталогу</a>
+{% endblock %}

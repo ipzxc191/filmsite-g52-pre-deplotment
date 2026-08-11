@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ film.title }} — Сайт фильмов{% endblock %}
+
+{% block content %}
+<div class="detail-layout">
+    <div class="detail-poster">
+        {% if film.poster %}
+            <img src="{{ film.poster.url }}" alt="Постер фильма «{{ film.title }}»">
+        {% else %}
+            <div class="detail-poster__placeholder">Нет постера</div>
+        {% endif %}
+    </div>
+
+    <div class="detail-info">
+        <h1>{{ film.title }}</h1>
+
+        <p class="detail-meta">
+            <span class="badge badge--rating">★ {{ film.rating|floatformat:1 }}</span>
+            {{ film.year }}
+            {% if film.director %}
+                · Режиссёр: <a href="{{ film.director.get_absolute_url }}">{{ film.director.name }}</a>
+            {% endif %}
+        </p>
+
+        {% if film.genres.all %}
+            <div class="chip-row">
+                {% for genre in film.genres.all %}
+                    <span class="chip">{{ genre.name }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <p class="detail-description">{{ film.description|default:"Описание отсутствует." }}</p>
+
+        {% if film.video_file %}
+            <div class="video-block">
+                <h2 class="video-block__title">Смотреть онлайн</h2>
+                <div class="video-frame">
+                    <video controls preload="metadata" {% if film.poster %}poster="{{ film.poster.url }}"{% endif %}>
+                        <source src="{{ film.video_file.url }}">
+                        Ваш браузер не поддерживает воспроизведение этого видео.
+                    </video>
+                </div>
+            </div>
+        {% elif film.video_url %}
+            <div class="video-block">
+                <h2 class="video-block__title">Смотреть онлайн</h2>
+                <div class="video-frame">
+                    <iframe src="{{ film.get_video_embed_url }}" title="{{ film.title }}" allowfullscreen></iframe>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if film.stats %}
+            <p class="detail-views">👁 {{ film.stats.views_count }} просмотров</p>
+        {% endif %}
+
+        {% if film.actors.all %}
+            <h2 class="section-title">Актёры</h2>
+            <div class="cast-grid">
+                {% for actor in film.actors.all %}
+                    <div class="cast-item">
+                        {% if actor.photo %}
+                            <img src="{{ actor.photo.url }}" alt="{{ actor.name }}">
+                        {% else %}
+                            <div class="cast-item__placeholder">{{ actor.name|first }}</div>
+                        {% endif %}
+                        <span>{{ actor.name }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <h2 class="section-title">Рецензии</h2>
+        <div class="reviews-block">
+            {% for review in published_reviews %}
+                <div class="review-card">
+                    <div class="review-card__header">
+                        <span>{{ review.get_display_author }}</span>
+                        <span class="review-card__rating">★ {{ review.rating }}/10</span>
+                    </div>
+                    <p class="review-card__text">{{ review.text }}</p>
+                    <p class="review-card__date">{{ review.created_at|date:"d.m.Y" }}</p>
+                </div>
+            {% empty %}
+                <p class="empty-state">Пока никто не оставил рецензию — станьте первым!</p>
+            {% endfor %}
+        </div>
+
+        <div class="actions-row">
+            {% if user.is_authenticated %}
+                <a href="{% url 'films:add_review' slug=film.slug %}" class="btn btn--primary">Оставить рецензию</a>
+            {% endif %}
+            {% if perms.films.change_film %}
+                <a href="{% url 'films:film_edit' slug=film.slug %}" class="btn btn--ghost">Редактировать</a>
+            {% endif %}
+            {% if perms.films.delete_film %}
+                <a href="{% url 'films:film_delete' slug=film.slug %}" class="btn btn--danger">Удалить</a>
+            {% endif %}
+        </div>
+
+        <a href="{% url 'films:film_list' %}" class="back-link">← Назад к каталогу</a>
+    </div>
+</div>
+{% endblock %}

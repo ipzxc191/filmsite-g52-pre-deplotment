@@ -1,0 +1,70 @@
+{% load static %}
+{% load film_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Сайт фильмов{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="{% url 'films:index' %}" class="site-logo-box">🎬</a>
+            <a href="{% url 'films:index' %}" class="site-logo">Film Collection</a>
+
+            <nav class="site-nav">
+                <a href="{% url 'films:index' %}">Главная</a>
+                <a href="{% url 'films:film_list' %}">Каталог</a>
+                <a href="{% url 'films:about' %}">О сайте</a>
+            </nav>
+
+            <form method="GET" action="{% url 'films:search_film' %}" class="site-search">
+                <input type="text" name="q" placeholder="Поиск..." value="{{ request.GET.q }}">
+                <button type="submit" aria-label="Искать">🔍</button>
+            </form>
+
+            <div class="site-auth">
+                {% if user.is_authenticated %}
+                    {% if perms.films.add_film %}
+                        <a href="{% url 'films:add_film' %}">+ Фильм</a>
+                    {% endif %}
+                    <a href="{% url 'films:profile' %}">{{ user.username }}</a>
+                    <form method="POST" action="{% url 'logout' %}" class="site-auth__logout">
+                        {% csrf_token %}
+                        <button type="submit" class="link-button">Выйти</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Войти</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    {% block filter_strip %}{% endblock %}
+
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <span class="site-logo-box">🎬</span>
+                <span class="site-footer__brand-name">Film Collection</span>
+            </div>
+            <div class="site-footer__contacts">
+                <p>Контакты для связи:</p>
+                <p>Email: info@filmsite.local</p>
+                <p>© {% current_year %} — учебный проект</p>
+            </div>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

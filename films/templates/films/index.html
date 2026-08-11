@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load film_tags %}
+
+{% block title %}Главная — Film Collection{% endblock %}
+
+{% block filter_strip %}
+<div class="genre-strip">
+    <div class="genre-strip__inner">
+        <p class="genre-strip__title">Фильтрация по жанрам</p>
+        <nav class="genre-tabs">
+            <a href="{% url 'films:index' %}{% if genre_link_querystring %}?{{ genre_link_querystring }}{% endif %}"
+               class="{% if not selected_genre_id %}active{% endif %}">Все</a>
+
+            {% for genre in genres|slice:":5" %}
+                <a href="?{% if genre_link_querystring %}{{ genre_link_querystring }}&{% endif %}genre={{ genre.pk }}"
+                   class="{% if selected_genre_id == genre.pk|stringformat:'s' %}active{% endif %}">{{ genre.name }}</a>
+            {% endfor %}
+
+            {% if genres|length > 5 %}
+                <input type="checkbox" id="genre-toggle" class="genre-toggle-checkbox" {% if genre_extra_expanded %}checked{% endif %}>
+
+                <span class="genre-tabs__extra">
+                    {% for genre in genres|slice:"5:" %}
+                        <a href="?{% if genre_link_querystring %}{{ genre_link_querystring }}&{% endif %}genre={{ genre.pk }}"
+                           class="{% if selected_genre_id == genre.pk|stringformat:'s' %}active{% endif %}">{{ genre.name }}</a>
+                    {% endfor %}
+                </span>
+
+                <label for="genre-toggle" class="genre-tabs__more genre-tabs__more--show">Больше ▾</label>
+                <label for="genre-toggle" class="genre-tabs__more genre-tabs__more--hide">Свернуть ▴</label>
+            {% endif %}
+        </nav>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="quick-filters">
+    <form method="GET" class="quick-filters__form">
+        {% if selected_genre_id %}
+            <input type="hidden" name="genre" value="{{ selected_genre_id }}">
+        {% endif %}
+        <div class="quick-filters__field">
+            {{ filter_form.year.label_tag }}
+            {{ filter_form.year }}
+        </div>
+        <div class="quick-filters__field">
+            {{ filter_form.min_rating.label_tag }}
+            {{ filter_form.min_rating }}
+        </div>
+        <button type="submit" class="btn btn--primary btn--small">Показать</button>
+        {% if request.GET.year or request.GET.min_rating %}
+            <a href="?{% if selected_genre_id %}genre={{ selected_genre_id }}{% endif %}" class="btn btn--ghost btn--small">Сбросить</a>
+        {% endif %}
+    </form>
+</div>
+
+<h1 class="section-title">Каталог фильмов</h1>
+
+<div class="film-grid">
+    {% for film in films %}
+        {% include 'films/includes/film_card.html' %}
+    {% empty %}
+        <p class="empty-state">По заданным фильтрам фильмов не найдено.</p>
+    {% endfor %}
+</div>
+
+{% include 'films/includes/pagination.html' %}
+
+{% latest_films 5 %}
+{% endblock %}

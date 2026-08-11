@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход — Сайт фильмов{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h1>Вход на сайт</h1>
+
+    {% if form.errors %}
+        <div class="error">
+            <p>Неверное имя пользователя или пароль. Попробуйте снова.</p>
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn--primary btn--block">Войти</button>
+    </form>
+
+    <p class="auth-card__divider">или</p>
+
+    <form action="{% url 'social:begin' 'github' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn--ghost btn--block">Войти через GitHub</button>
+    </form>
+
+    <p><a href="{% url 'password_reset' %}">Забыли пароль?</a></p>
+    <p>Ещё нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+</div>
+{% endblock %}

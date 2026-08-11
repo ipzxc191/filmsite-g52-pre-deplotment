@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Страница не найдена{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h1>404 — Страница не найдена</h1>
+    <p>Такой страницы не существует — возможно, ссылка устарела или в адресе опечатка.</p>
+    <p><a href="{% url 'films:index' %}">← На главную</a></p>
+</div>
+{% endblock %}

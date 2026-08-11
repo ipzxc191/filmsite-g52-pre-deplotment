@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ director.name }} — Сайт фильмов{% endblock %}
+
+{% block content %}
+<div class="detail-layout">
+    <div class="detail-poster">
+        {% if director.photo %}
+            <img src="{{ director.photo.url }}" alt="{{ director.name }}">
+        {% else %}
+            <div class="detail-poster__placeholder">Нет фото</div>
+        {% endif %}
+    </div>
+
+    <div class="detail-info">
+        <h1>{{ director.name }}</h1>
+
+        {% if director.bio %}
+            <p class="detail-description">{{ director.bio }}</p>
+        {% endif %}
+
+        <div class="actions-row">
+            {% if perms.films.change_director %}
+                <a href="{% url 'films:director_edit' slug=director.slug %}" class="btn btn--ghost">Редактировать</a>
+            {% endif %}
+            {% if perms.films.delete_director %}
+                <a href="{% url 'films:director_delete' slug=director.slug %}" class="btn btn--danger">Удалить</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title">Фильмы режиссёра</h2>
+<div class="film-grid">
+    {% for film in films %}
+        {% include 'films/includes/film_card.html' %}
+    {% empty %}
+        <p class="empty-state">Фильмов этого режиссёра пока нет в каталоге.</p>
+    {% endfor %}
+</div>
+
+<a href="{% url 'films:film_list' %}" class="back-link">← К каталогу</a>
+{% endblock %}

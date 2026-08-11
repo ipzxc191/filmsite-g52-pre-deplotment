@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль — {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <h1>Профиль: {{ user.username }}</h1>
+
+    {% if user.profile.avatar %}
+        <img src="{{ user.profile.avatar.url }}" alt="Аватар" class="profile-avatar">
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <h2 class="section-title">Личные данные</h2>
+        {{ user_form.as_p }}
+
+        <h2 class="section-title">О себе</h2>
+        {{ profile_form.as_p }}
+
+        <button type="submit" class="btn btn--primary btn--block">Сохранить</button>
+    </form>
+
+    <p style="text-align: center; margin-top: 16px;">
+        <a href="{% url 'password_change' %}">Сменить пароль</a>
+    </p>
+</div>
+{% endblock %}

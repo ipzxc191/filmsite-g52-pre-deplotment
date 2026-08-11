@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if object %}Изменить фильм{% else %}Добавить фильм{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <h1>{% if object %}Редактировать фильм{% else %}Добавить новый фильм{% endif %}</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn--primary btn--block">Сохранить</button>
+    </form>
+</div>
+{% endblock %}
